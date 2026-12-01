@@ -4,14 +4,13 @@ services:
   vllm:
     image: vllm/vllm-openai:v0.28.0
     command: >-
-      --model=${VLLM_MODEL}
+      ${VLLM_MODEL}
       --served-model-name=${LLM_MODEL}
-      --max-model-len=${VLLM_MAX_MODEL_LEN}
       --gpu-memory-utilization=${VLLM_GPU_MEMORY_UTILIZATION}
+      --max-model-len=${VLLM_MAX_MODEL_LEN}
       --max-num-seqs=${VLLM_MAX_NUM_SEQS}
-      --reasoning-parser=qwen3
+      --default-chat-template-kwargs '{"enable_thinking": false}'
       --language-model-only
-      ${VLLM_EXTRA_ARGS}
     env_file:
       - path: .env.local
         required: false
